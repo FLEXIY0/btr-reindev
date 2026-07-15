@@ -8,6 +8,7 @@
 
 ## Адреса
 
+- Discord сообщества: `https://discord.gg/jp46rC3cu2`
 - Временный сайт: `https://flexiy0.github.io/btr-reindev/`
 - Планируемый сайт: `https://btr.is-a.dev/`
 - Игровой сервер: `109.194.3.119:25565`
