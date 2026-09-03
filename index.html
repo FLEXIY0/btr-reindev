@@ -106,7 +106,7 @@
         <!-- Interactive 3D Tilt Hero Artwork Frame with Auto-Slider -->
         <div class="hero-tilt-wrapper" id="hero-tilt-container">
           <figure class="hero-art-card" id="hero-art-card">
-            <img id="hero-art-img" src="assets/community-landscape.webp" alt="Мир сообщества BTR ReIndev" width="1440" height="840" fetchpriority="high">
+            <img id="hero-art-img" src="assets/community-landscape.webp" alt="Мир сообщества BTR ReIndev" width="1440" height="840" fetchpriority="high" decoding="async">
             <figcaption class="hero-telemetry-bar">
               <span id="hero-shot-title">Скриншот сообщества</span>
               <span id="hero-shot-meta">ReIndev &bull; 2025</span>
@@ -169,7 +169,7 @@
         <div class="season-flip-card" tabindex="0" aria-label="Сезон 1">
           <div class="season-card-inner">
             <div class="season-card-front">
-              <img class="season-front-img" src="assets/season1.png" alt="Сезон 1: Начало начал">
+              <img class="season-front-img" src="assets/season1.png" alt="Сезон 1: Начало начал" loading="lazy" decoding="async">
               <div class="season-front-overlay">
                 <span class="season-badge">Сезон 1</span>
                 <h4 class="season-front-title">Начало начал</h4>
@@ -188,7 +188,7 @@
         <div class="season-flip-card" tabindex="0" aria-label="Сезон 2">
           <div class="season-card-inner">
             <div class="season-card-front">
-              <img class="season-front-img" src="assets/season2.jpg" alt="Сезон 2: Золотой стандарт">
+              <img class="season-front-img" src="assets/season2.jpg" alt="Сезон 2: Золотой стандарт" loading="lazy" decoding="async">
               <div class="season-front-overlay">
                 <span class="season-badge">Сезон 2</span>
                 <h4 class="season-front-title">Золотой стандарт</h4>
@@ -207,7 +207,7 @@
         <div class="season-flip-card" tabindex="0" aria-label="Сезон 3">
           <div class="season-card-inner">
             <div class="season-card-front">
-              <img class="season-front-img" src="assets/season3.jpg" alt="Сезон 3: Межсезонье">
+              <img class="season-front-img" src="assets/season3.jpg" alt="Сезон 3: Межсезонье" loading="lazy" decoding="async">
               <div class="season-front-overlay">
                 <span class="season-badge">Сезон 3</span>
                 <h4 class="season-front-title">Межсезонье</h4>
@@ -228,7 +228,7 @@
             <div class="season-card-front">
               <!-- Minecraft Enderman Particles -->
               <div class="enderman-particles-container" id="ender-particles"></div>
-              <img class="season-front-img" src="assets/season4.jpg" alt="Сезон 4: Финальный">
+              <img class="season-front-img" src="assets/season4.jpg" alt="Сезон 4: Финальный" loading="lazy" decoding="async">
               <div class="season-front-overlay">
                 <span class="season-badge">Сезон 4 &bull; Финал</span>
                 <h4 class="season-front-title">Тайна и Моды</h4>
@@ -563,28 +563,61 @@
         });
       }
 
-      // 4. Interactive 3D Perspective Tilt on Hero Artwork Frame
+      // 4. Ultra-Smooth 3D Perspective Tilt with rAF & Lerp Damping
       const tiltWrapper = document.getElementById('hero-tilt-container');
       const tiltCard = document.getElementById('hero-art-card');
 
       if (tiltWrapper && tiltCard) {
+        let tiltRaf = null;
+        let targetRotX = 0;
+        let targetRotY = 0;
+        let curRotX = 0;
+        let curRotY = 0;
+        let isTilting = false;
+        let cachedRect = null;
+
+        const lerpTilt = () => {
+          if (!isTilting && Math.abs(curRotX) < 0.02 && Math.abs(curRotY) < 0.02) {
+            tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            tiltRaf = null;
+            return;
+          }
+
+          curRotX += (targetRotX - curRotX) * 0.12;
+          curRotY += (targetRotY - curRotY) * 0.12;
+
+          tiltCard.style.transform = `rotateX(${curRotX.toFixed(2)}deg) rotateY(${curRotY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+          tiltRaf = requestAnimationFrame(lerpTilt);
+        };
+
+        tiltWrapper.addEventListener('mouseenter', () => {
+          if (htmlElem.getAttribute('data-theme') !== 'modern') return;
+          isTilting = true;
+          cachedRect = tiltWrapper.getBoundingClientRect();
+          if (!tiltRaf) tiltRaf = requestAnimationFrame(lerpTilt);
+        }, { passive: true });
+
         tiltWrapper.addEventListener('mousemove', (e) => {
           if (htmlElem.getAttribute('data-theme') !== 'modern') return;
-          const rect = tiltWrapper.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
+          if (!cachedRect) cachedRect = tiltWrapper.getBoundingClientRect();
+          const x = e.clientX - cachedRect.left;
+          const y = e.clientY - cachedRect.top;
+          const centerX = cachedRect.width / 2;
+          const centerY = cachedRect.height / 2;
           
-          const rotateX = ((y - centerY) / centerY) * -6;
-          const rotateY = ((x - centerX) / centerX) * 6;
+          targetRotX = ((y - centerY) / centerY) * -5.5;
+          targetRotY = ((x - centerX) / centerX) * 5.5;
 
-          tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
-        });
+          if (!tiltRaf) tiltRaf = requestAnimationFrame(lerpTilt);
+        }, { passive: true });
 
         tiltWrapper.addEventListener('mouseleave', () => {
-          tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        });
+          isTilting = false;
+          targetRotX = 0;
+          targetRotY = 0;
+          cachedRect = null;
+          if (!tiltRaf) tiltRaf = requestAnimationFrame(lerpTilt);
+        }, { passive: true });
       }
 
       // 5. Hero Screenshots Auto-Rotator & Scroll Support
@@ -613,13 +646,14 @@
         currentSlideIdx = (idx + communityScreenshots.length) % communityScreenshots.length;
         const item = communityScreenshots[currentSlideIdx];
         
-        heroImg.style.opacity = '0.3';
+        heroImg.style.transition = 'opacity 0.25s ease';
+        heroImg.style.opacity = '0.35';
         setTimeout(() => {
           heroImg.src = item.src;
           if (heroShotTitle) heroShotTitle.textContent = item.title || 'Скриншот сообщества';
           if (heroShotMeta) heroShotMeta.textContent = item.meta || 'ReIndev • 2025';
           heroImg.style.opacity = '1';
-        }, 180);
+        }, 160);
       }
 
       function startAutoSlide() {
@@ -632,8 +666,8 @@
       startAutoSlide();
 
       if (tiltWrapper) {
-        tiltWrapper.addEventListener('mouseenter', () => clearInterval(slideInterval));
-        tiltWrapper.addEventListener('mouseleave', startAutoSlide);
+        tiltWrapper.addEventListener('mouseenter', () => clearInterval(slideInterval), { passive: true });
+        tiltWrapper.addEventListener('mouseleave', startAutoSlide, { passive: true });
 
         // Smooth Wheel scroll to change screenshot
         let wheelDebounce = false;
@@ -645,7 +679,7 @@
           } else {
             showSlide(currentSlideIdx - 1);
           }
-          setTimeout(() => { wheelDebounce = false; }, 400);
+          setTimeout(() => { wheelDebounce = false; }, 350);
         }, { passive: true });
       }
 
@@ -665,16 +699,39 @@
         }
       }
 
-      // 7. Dynamic Cursor Spotlight on Content Panels
+      // 7. High-Performance rAF Throttled Cursor Spotlight on Content Panels
       const panels = document.querySelectorAll('.content-panel');
       panels.forEach(panel => {
+        let panelRect = null;
+        let spotlightRaf = null;
+        let targetX = 0;
+        let targetY = 0;
+
+        panel.addEventListener('mouseenter', () => {
+          panelRect = panel.getBoundingClientRect();
+        }, { passive: true });
+
         panel.addEventListener('mousemove', (e) => {
-          const rect = panel.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          panel.style.setProperty('--mouse-x', `${x}px`);
-          panel.style.setProperty('--mouse-y', `${y}px`);
-        });
+          if (!panelRect) panelRect = panel.getBoundingClientRect();
+          targetX = e.clientX - panelRect.left;
+          targetY = e.clientY - panelRect.top;
+
+          if (!spotlightRaf) {
+            spotlightRaf = requestAnimationFrame(() => {
+              panel.style.setProperty('--mouse-x', `${targetX}px`);
+              panel.style.setProperty('--mouse-y', `${targetY}px`);
+              spotlightRaf = null;
+            });
+          }
+        }, { passive: true });
+
+        panel.addEventListener('mouseleave', () => {
+          panelRect = null;
+          if (spotlightRaf) {
+            cancelAnimationFrame(spotlightRaf);
+            spotlightRaf = null;
+          }
+        }, { passive: true });
       });
 
       // 8. Touch/Click toggle for 3D flip cards on mobile devices

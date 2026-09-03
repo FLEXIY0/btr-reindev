@@ -23,6 +23,10 @@
   pointer-events: none;
 }
 
+.page-preloader.hidden .loader-square {
+  animation: none !important;
+}
+
 .square-loader-box {
   position: relative;
   width: 56px;
@@ -142,7 +146,7 @@ html[data-theme="modern"] {
   --header-bg-pattern: none;
   --bg-color: #07090e;
   
-  --panel-bg: rgba(14, 18, 27, 0.72);
+  --panel-bg: rgba(14, 18, 27, 0.88);
   --panel-bg-hover: rgba(18, 24, 36, 0.82);
   --panel-dark: #0c0f17;
   --panel-light: #182030;
@@ -544,7 +548,8 @@ html[data-theme="modern"] .content-panel {
   border-radius: var(--radius);
   padding: 36px;
   margin-bottom: 36px;
-  backdrop-filter: blur(24px) saturate(190%);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
   box-shadow: var(--box-shadow-panel);
   position: relative;
   overflow: hidden;
@@ -805,8 +810,10 @@ html[data-theme="modern"] .btn-secondary:hover {
   width: 100%;
   margin: 0;
   overflow: hidden;
-  transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+  will-change: transform;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: box-shadow 0.3s ease;
 }
 
 html[data-theme="retro"] .hero-art-card {
@@ -1158,11 +1165,15 @@ html[data-theme="modern"] .copy-btn:hover {
   width: 100%;
   height: 100%;
   text-align: left;
-  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  will-change: transform;
+  border-radius: var(--radius);
 }
 
 .season-flip-card:hover .season-card-inner,
+.season-flip-card:focus-visible .season-card-inner,
 .season-flip-card.flipped .season-card-inner {
   transform: rotateY(180deg);
 }
@@ -1177,7 +1188,9 @@ html[data-theme="modern"] .copy-btn:hover {
   backface-visibility: hidden;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  border-radius: var(--radius);
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 /* FRONT FACE */
@@ -1185,8 +1198,6 @@ html[data-theme="modern"] .copy-btn:hover {
   justify-content: flex-end;
   transform: rotateY(0deg) translateZ(1px);
   z-index: 2;
-  visibility: visible;
-  transition: visibility 0s linear 0.25s;
 }
 
 /* BACK FACE */
@@ -1195,22 +1206,16 @@ html[data-theme="modern"] .copy-btn:hover {
   padding: 22px;
   justify-content: center;
   z-index: 1;
-  visibility: hidden;
-  transition: visibility 0s linear 0.25s;
 }
 
 .season-flip-card:hover .season-card-front,
-.season-flip-card:focus-visible .season-card-front,
 .season-flip-card.flipped .season-card-front {
-  visibility: hidden;
-  z-index: 1;
+  pointer-events: none;
 }
 
 .season-flip-card:hover .season-card-back,
-.season-flip-card:focus-visible .season-card-back,
 .season-flip-card.flipped .season-card-back {
-  visibility: visible;
-  z-index: 2;
+  pointer-events: auto;
 }
 
 .season-front-overlay,
@@ -1218,6 +1223,13 @@ html[data-theme="modern"] .copy-btn:hover {
 .enderman-particles-container {
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
+}
+
+.season-flip-card:hover .enderman-particles-container,
+.season-flip-card.flipped .enderman-particles-container {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
 }
 
 html[data-theme="retro"] .season-card-front {
@@ -1228,7 +1240,7 @@ html[data-theme="retro"] .season-card-front {
 }
 
 html[data-theme="modern"] .season-card-front {
-  background: rgba(14, 18, 27, 0.8);
+  background: rgba(14, 18, 27, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--radius);
   box-shadow: 0 15px 35px -10px rgba(0,0,0,0.8);
@@ -1241,11 +1253,7 @@ html[data-theme="modern"] .season-card-front {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
-}
-
-.season-flip-card:hover .season-front-img {
-  transform: scale(1.05);
+  border-radius: var(--radius);
 }
 
 html[data-theme="retro"] .season-front-img {
@@ -1260,6 +1268,8 @@ html[data-theme="retro"] .season-front-img {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  transform: translateZ(2px);
 }
 
 .season-badge {
@@ -1280,11 +1290,10 @@ html[data-theme="retro"] .season-badge {
 }
 
 html[data-theme="modern"] .season-badge {
-  background: rgba(185, 220, 104, 0.2);
+  background: rgba(14, 18, 27, 0.88);
   color: var(--mc-accent);
   border: 1px solid rgba(185, 220, 104, 0.45);
   border-radius: 6px;
-  backdrop-filter: blur(8px);
 }
 
 .season-front-title {
@@ -1401,26 +1410,27 @@ html[data-theme="retro"] .season-flip-card.season-mystery .season-badge {
   height: 5px;
   background: #d500f9;
   border-radius: 1px;
-  box-shadow: 0 0 8px #d500f9, 0 0 14px #7b1fa2;
+  box-shadow: 0 0 6px #d500f9;
   opacity: 0;
   animation: enderFloat var(--duration, 3.2s) infinite ease-out;
   animation-delay: var(--delay, 0s);
   left: var(--left, 50%);
   bottom: var(--bottom, 10%);
+  will-change: transform, opacity;
 }
 
 .ender-particle:nth-child(2n) {
   background: #a855f7;
   width: 4px;
   height: 4px;
-  box-shadow: 0 0 6px #c084fc;
+  box-shadow: 0 0 5px #c084fc;
 }
 
 .ender-particle:nth-child(3n) {
   background: #e040fb;
   width: 6px;
   height: 6px;
-  box-shadow: 0 0 10px #e040fb;
+  box-shadow: 0 0 7px #e040fb;
 }
 
 @keyframes enderFloat {
