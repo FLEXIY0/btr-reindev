@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="retro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Back to the Retro — русскоязычное сообщество ReIndev и игровой сервер на версии 2.9_03.">
-  <meta name="theme-color" content="#11110f">
+  <meta name="theme-color" content="#07090e">
   <meta property="og:title" content="BTR — русское сообщество ReIndev">
   <meta property="og:description" content="Сервер, помощь с установкой, моды и 130+ участников.">
   <meta property="og:type" content="website">
@@ -12,159 +12,896 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <!-- 4-Square Minecraft Cubic Preloader (Jeffrey Christopher Animation) -->
+  <div id="page-preloader" class="page-preloader">
+    <div class="square-loader-box">
+      <div class="loader-square"></div>
+      <div class="loader-square"></div>
+      <div class="loader-square"></div>
+      <div class="loader-square"></div>
+    </div>
+    <span class="preloader-label">Загрузка мира ReIndev...</span>
+  </div>
+
+  <!-- Transition overlays for smooth circular ripple -->
+  <div id="transition-flash" class="transition-flash-overlay"></div>
+
+  <!-- Site Header -->
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="BTR — на главную">BTR<span>.</span></a>
-    <nav aria-label="Основная навигация">
-      <a href="#server">Сервер</a>
-      <a href="#gallery">Галерея</a>
-      <a href="#start">Как начать</a>
-      <a href="#links">Ссылки</a>
-    </nav>
+    <a href="#top" class="brand-container" aria-label="BTR ReIndev — на главную">
+      <!-- 2011 Classic Logo & Splash Text -->
+      <div class="retro-logo-wrapper">
+        <img class="retro-logo-img" src="assets/retro-logo.png" alt="Minecraft" width="270" height="50">
+        <span class="mc-splash-text" id="splash-text" title="Нажми для смены!">Also try FoxLoader!</span>
+      </div>
+
+      <!-- Modern Brand: Exact approved version with Roboto Slab -->
+      <div class="modern-brand">
+        <span class="brand-prefix">BTR.</span> ReIndev
+        <span class="modern-badge">2.9_03</span>
+      </div>
+    </a>
+
+    <!-- Navigation, Compact Discord Auth & Era Switcher -->
+    <div class="header-actions">
+      <nav class="nav-container" aria-label="Основная навигация">
+        <a class="nav-link" href="#server">Сервер</a>
+        <a class="nav-link" href="#gallery">Галерея</a>
+        <a class="nav-link" href="#about">О ReIndev</a>
+        <a class="nav-link" href="#start">Как начать</a>
+        <a class="nav-link" href="#links">Ссылки</a>
+      </nav>
+
+      <!-- Compact Discord Auth / Cabinet Button -->
+      <div id="discord-auth-container">
+        <button type="button" class="discord-header-btn" id="discord-login-btn" aria-label="Войти через Discord" title="Войти через Discord в Личный Кабинет">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span>Войти</span>
+        </button>
+      </div>
+
+      <!-- Minimalist Theme Switcher -->
+      <button type="button" class="era-switch-btn" id="theme-toggle-btn" aria-label="Сменить тему оформления">
+        <span class="pill" id="pill-retro">2011</span>
+        <span class="pill" id="pill-modern">Modern</span>
+      </button>
+    </div>
   </header>
 
+  <!-- Main Content -->
   <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Back to the Retro · ReIndev 2.9_03</p>
-        <h1>Русскоязычное<br>сообщество ReIndev</h1>
-        <p class="lead">Играем, помогаем с установкой, собираем моды и сохраняем дух старого Minecraft. Нас уже больше 130 в Discord.</p>
-        <div class="actions">
-          <a class="button primary" href="https://discord.gg/jp46rC3cu2">Войти в Discord</a>
-          <a class="button" href="#server">Адрес сервера</a>
+    <!-- Hero / Main Community Presentation -->
+    <section class="content-panel">
+      <div class="hero-layout">
+        <!-- Hero Copy -->
+        <div class="hero-copy-box">
+          <h1 class="hero-main-title">
+            <span class="title-line-top">Русскоязычное</span>
+            <span class="title-line-bot">сообщество <span class="title-accent">ReIndev</span></span>
+          </h1>
+          <p class="hero-lead-text">Играем вместе, помогаем с установкой, создаём моды и бережно сохраняем атмосферу классического Minecraft.</p>
+          
+          <div class="hero-action-buttons">
+            <a class="btn-primary" href="https://discord.gg/jp46rC3cu2" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              <span>Войти в Discord</span>
+            </a>
+            <a class="btn-secondary" href="#server">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
+              <span>Адрес сервера</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Tilt Hero Artwork Frame with Auto-Slider -->
+        <div class="hero-tilt-wrapper" id="hero-tilt-container">
+          <figure class="hero-art-card" id="hero-art-card">
+            <img id="hero-art-img" src="assets/community-landscape.webp" alt="Мир сообщества BTR ReIndev" width="1440" height="840" fetchpriority="high">
+            <figcaption class="hero-telemetry-bar">
+              <span id="hero-shot-title">Скриншот сообщества</span>
+              <span id="hero-shot-meta">ReIndev &bull; 2025</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
-      <figure class="hero-media">
-        <img src="assets/community-landscape.webp" alt="Пиксель-арты персонажей в мире сообщества BTR" width="1440" height="840" fetchpriority="high">
-        <figcaption><span>Скриншот сообщества</span><span>ReIndev · 2025</span></figcaption>
-      </figure>
     </section>
 
-    <section class="strip" aria-label="Кратко о сервере">
-      <div><strong>2.9_03</strong><span>версия ReIndev</span></div>
-      <div><strong>3 сезона</strong><span>доступны из лобби</span></div>
-      <div><strong>130+</strong><span>участников сообщества</span></div>
+    <!-- Floating Stats Capsules (4 Seasons) -->
+    <section class="stats-strip" aria-label="Краткая статистика">
+      <div class="stat-box">
+        <span class="stat-val">2.9_03</span>
+        <span class="stat-lbl">Версия ReIndev</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val">4 Сезона</span>
+        <span class="stat-lbl">Доступны из лобби</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val">130+</span>
+        <span class="stat-lbl">Участников сообщества</span>
+      </div>
     </section>
 
-    <section id="gallery" class="section">
-      <div class="section-title gallery-heading">
+    <!-- Server & 3D Flip 4 Seasons Section -->
+    <section id="server" class="content-panel">
+      <div class="section-header">
+        <span class="section-tag">Сетевая игра</span>
+        <h2 class="section-title">Игровой сервер BTR</h2>
+      </div>
+
+      <div class="server-card-box">
         <div>
-          <p class="eyebrow">Внутри ReIndev</p>
-          <h2>Знакомая игра,<br>другой мир</h2>
+          <div class="server-status-pill">
+            <div class="ping-indicator" title="Отличный пинг">
+              <span class="ping-bar"></span>
+              <span class="ping-bar"></span>
+              <span class="ping-bar"></span>
+              <span class="ping-bar"></span>
+              <span class="ping-bar"></span>
+            </div>
+            <span>Сервер онлайн &bull; Порт открыт</span>
+          </div>
+          <p class="server-ip-display" id="server-address">109.194.3.119:25565</p>
+          <p class="server-alt-ip">Скоро: <code>mc.btr.is-a.dev</code></p>
         </div>
-        <p>Кадры игроков и детали версии 2.9_03. Лучшие снимки из нашего Discord будут постепенно появляться здесь.</p>
+        <button class="copy-btn" type="button" data-copy="109.194.3.119:25565" id="copy-server-ip">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>Скопировать IP</span>
+        </button>
       </div>
+
+      <!-- 4 Seasons 3D Flip Cards with Atmospheric Beta Artworks -->
+      <div class="seasons-3d-grid">
+        <!-- Season 1 -->
+        <div class="season-flip-card" tabindex="0" aria-label="Сезон 1">
+          <div class="season-card-inner">
+            <div class="season-card-front">
+              <img class="season-front-img" src="assets/season1.png" alt="Сезон 1: Начало начал">
+              <div class="season-front-overlay">
+                <span class="season-badge">Сезон 1</span>
+                <h4 class="season-front-title">Начало начал</h4>
+                <p class="season-front-desc">Зарождение проекта, первые постройки и рождение лампового комьюнити.</p>
+              </div>
+            </div>
+            <div class="season-card-back">
+              <span class="season-back-badge">СЕЗОН 1 &bull; ЛОР</span>
+              <h3>Начало начал</h3>
+              <p>Тестовый сезон — начало начал. Именно с него открылось комьюнити, и мы чтим его, ибо это лучшее начало на свете.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Season 2 -->
+        <div class="season-flip-card" tabindex="0" aria-label="Сезон 2">
+          <div class="season-card-inner">
+            <div class="season-card-front">
+              <img class="season-front-img" src="assets/season2.jpg" alt="Сезон 2: Золотой стандарт">
+              <div class="season-front-overlay">
+                <span class="season-badge">Сезон 2</span>
+                <h4 class="season-front-title">Золотой стандарт</h4>
+                <p class="season-front-desc">Выживание на острове, первые плагины и расцвет серверного RP.</p>
+              </div>
+            </div>
+            <div class="season-card-back">
+              <span class="season-back-badge">СЕЗОН 2 &bull; ЛОР</span>
+              <h3>Золотой стандарт</h3>
+              <p>Лучший сезон с точки зрения подхода к разработке: выживание на острове с первыми плагинами и лором с RP.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Season 3 -->
+        <div class="season-flip-card" tabindex="0" aria-label="Сезон 3">
+          <div class="season-card-inner">
+            <div class="season-card-front">
+              <img class="season-front-img" src="assets/season3.jpg" alt="Сезон 3: Межсезонье">
+              <div class="season-front-overlay">
+                <span class="season-badge">Сезон 3</span>
+                <h4 class="season-front-title">Межсезонье</h4>
+                <p class="season-front-desc">Ламповая атмосфера, верные игроки и преодоление непростых времён.</p>
+              </div>
+            </div>
+            <div class="season-card-back">
+              <span class="season-back-badge">СЕЗОН 3 &bull; ЛОР</span>
+              <h3>Межсезонье</h3>
+              <p>Межсезонье — просто приятный сезон, где люди переживали не самые простые времена сервера.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Season 4 (Violet Glow + Authentic Enderman Particles) -->
+        <div class="season-flip-card season-mystery" tabindex="0" aria-label="Сезон 4 Финальный">
+          <div class="season-card-inner">
+            <div class="season-card-front">
+              <!-- Minecraft Enderman Particles -->
+              <div class="enderman-particles-container" id="ender-particles"></div>
+              <img class="season-front-img" src="assets/season4.jpg" alt="Сезон 4: Финальный">
+              <div class="season-front-overlay">
+                <span class="season-badge">Сезон 4 &bull; Финал</span>
+                <h4 class="season-front-title">Тайна и Моды</h4>
+                <p class="season-front-desc">Технический прорыв, неизведанные механики и загадочные тайны.</p>
+              </div>
+            </div>
+            <div class="season-card-back">
+              <span class="season-back-badge">СЕЗОН 4 &bull; ФИНАЛ</span>
+              <h3>Финальный сезон</h3>
+              <p>Самый продвинутый по функционалу. В перспективе модовый и самый крутой технически. Тематика неизвестна... <br><em>«Даже автор не до конца понимает все происходящее...»</em></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="lobby-note">Переход между мирами осуществляется через NPC в лобби. Команды возврата: <code>/lobby</code> или <code>/hub</code>.</p>
+    </section>
+
+    <!-- Gallery / Screenshots -->
+    <section id="gallery" class="content-panel">
+      <div class="section-header">
+        <span class="section-tag">Скриншоты</span>
+        <h2 class="section-title">Знакомая игра, другой мир</h2>
+      </div>
+      <p style="margin-top: 0; margin-bottom: 20px;">Кадры игроков и детали версии 2.9_03. Лучшие снимки из нашего Discord будут появляться здесь.</p>
+
       <div class="gallery-grid">
-        <figure class="gallery-card">
+        <figure class="gallery-card" data-img="assets/reindev-menu.webp" data-caption="Главное меню ReIndev 2.9">
           <img src="assets/reindev-menu.webp" alt="Главное меню ReIndev" width="350" height="197" loading="lazy">
-          <figcaption><strong>Главное меню</strong><span>ReIndev 2.9</span></figcaption>
+          <figcaption>
+            <strong>Главное меню</strong>
+            <span>ReIndev 2.9</span>
+          </figcaption>
         </figure>
-        <figure class="gallery-card">
+        <figure class="gallery-card" data-img="assets/reindev-creative.webp" data-caption="Меню творческого режима ReIndev">
           <img src="assets/reindev-creative.webp" alt="Меню творческого режима ReIndev" width="350" height="197" loading="lazy">
-          <figcaption><strong>Творческий режим</strong><span>Блоки и предметы ReIndev</span></figcaption>
+          <figcaption>
+            <strong>Творческий режим</strong>
+            <span>Блоки и предметы</span>
+          </figcaption>
         </figure>
       </div>
-      <div class="gallery-footer">
-        <p>Есть красивый кадр с сервера? Присылай его в Discord — добавим в галерею.</p>
-        <a href="https://discord.gg/jp46rC3cu2">Отправить скриншот →</a>
+
+      <div class="gallery-cta-banner">
+        <span>Есть красивый кадр с сервера? Авторизуйся через Discord или присылай в наш канал!</span>
+        <a href="javascript:void(0)" id="gallery-open-cabinet-cta">Загрузить скриншот &rarr;</a>
       </div>
-      <p class="credit">Интерфейсные кадры: <a href="https://modrinth.com/resourcepack/old-school-dark-mode/gallery">Old School Dark Mode на Modrinth</a>, лицензия MIT.</p>
     </section>
 
-    <section id="server" class="section">
-      <div class="section-title">
-        <p class="eyebrow">Наш сервер</p>
-        <h2>Заходи и выбирай сезон</h2>
+    <!-- About ReIndev Section -->
+    <section id="about" class="content-panel">
+      <div class="section-header">
+        <span class="blog-badge">Запись разработчиков &bull; Информация</span>
+        <h2 class="section-title">Что такое ReIndev?</h2>
       </div>
-      <div class="server-card">
-        <div>
-          <span class="status"><i></i> порт открыт</span>
-          <p class="server-address" id="server-address">109.194.3.119:25565</p>
-          <p class="muted">Позже: <code>mc.btr.is-a.dev</code></p>
+      <div class="about-grid">
+        <div class="prose">
+          <p><strong>ReIndev</strong> — самостоятельное продолжение идей классического Minecraft Beta 1.7.3 от Silveros и DasJafss. Оно возвращает то самое уютное чувство исследования старых версий, дополняя игру собственными блоками, предметами, мобами и механиками.</p>
         </div>
-        <button class="copy" type="button" data-copy="109.194.3.119:25565">Скопировать адрес</button>
-      </div>
-      <div class="grid three">
-        <article>
-          <span class="number">01</span>
-          <h3>Сезон 1</h3>
-          <p>Первый сохранённый мир сообщества.</p>
-        </article>
-        <article>
-          <span class="number">02</span>
-          <h3>Сезон 2</h3>
-          <p>Второй мир со своей историей и постройками.</p>
-        </article>
-        <article>
-          <span class="number">03</span>
-          <h3>Сезон 3</h3>
-          <p>Текущий мир для новых приключений.</p>
-        </article>
-      </div>
-      <p class="note">Между мирами можно перейти через NPC в лобби. Команда возврата: <code>/lobby</code> или <code>/hub</code>.</p>
-    </section>
-
-    <section id="about" class="section two-column">
-      <div class="section-title">
-        <p class="eyebrow">Что такое ReIndev</p>
-        <h2>Старая атмосфера, новое развитие</h2>
-      </div>
-      <div class="prose">
-        <p>ReIndev — самостоятельное продолжение идей Minecraft Beta 1.7.3 от Silveros и DasJafss. Оно возвращает чувство исследования старых версий и добавляет собственные блоки, предметы, мобов и механики.</p>
-        <p>Для модов используется FoxLoader. Это отдельная экосистема: обычные моды Fabric или Forge с ReIndev несовместимы.</p>
+        <div class="prose">
+          <p>Для модов используется <strong>FoxLoader</strong>. Это отдельная независимая экосистема: обычные моды Fabric или Forge с ReIndev несовместимы, что позволяет создавать уникальные сборки с непревзойденной стабильностью и производительностью.</p>
+        </div>
       </div>
     </section>
 
-    <section id="start" class="section">
-      <div class="section-title">
-        <p class="eyebrow">Быстрый старт</p>
-        <h2>Как начать играть</h2>
+    <!-- How to Start (Updated Step 2) -->
+    <section id="start" class="content-panel">
+      <div class="section-header">
+        <span class="section-tag">Руководство</span>
+        <h2 class="section-title">Как начать играть</h2>
       </div>
-      <ol class="steps">
-        <li><span>1</span><div><h3>Установи Prism Launcher</h3><p>Лёгкий свободный лаунчер для отдельных сборок и модов.</p></div></li>
-        <li><span>2</span><div><h3>Поставь ReIndev и FoxLoader</h3><p>FoxLoader устанавливается запуском JAR или импортом <code>FoxLoader-mmc.zip</code> в Prism Launcher.</p></div></li>
-        <li><span>3</span><div><h3>Выбери ReIndev 2.9_03</h3><p>Если нужна готовая сборка или что-то не запускается — напиши в наш Discord.</p></div></li>
-        <li><span>4</span><div><h3>Подключись к серверу</h3><p>Добавь адрес <code>109.194.3.119:25565</code> в список серверов.</p></div></li>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Установи Prism Launcher</h3>
+            <p>Удобный и лёгкий лаунчер для раздельного управления сборками и версиями.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Готовые сборки ReIndev</h3>
+            <p>Сборки уже полностью готовы — просто перетащите архив в Prism Launcher. В будущем планируется разработка собственного лаунчера для игры.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Выбери ReIndev 2.9_03</h3>
+            <p>Если нужна готовая сборка или возникли вопросы — мы всегда рады помочь в Discord.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div>
+            <h3>Подключись к серверу</h3>
+            <p>Добавь адрес <code>109.194.3.119:25565</code> в список серверов и начни игру!</p>
+          </div>
+        </li>
       </ol>
     </section>
 
-    <section id="links" class="section">
-      <div class="section-title">
-        <p class="eyebrow">Полезные ссылки</p>
-        <h2>Всё необходимое в одном месте</h2>
+    <!-- Useful Links Directory -->
+    <section id="links" class="content-panel">
+      <div class="section-header">
+        <span class="section-tag">Каталог ресурсов</span>
+        <h2 class="section-title">Полезные ссылки сообщества</h2>
       </div>
+
       <div class="links-grid">
-        <a href="https://discord.gg/jp46rC3cu2"><strong>Наш Discord</strong><span>Русское сообщество, помощь и новости ↗</span></a>
-        <a href="https://reindev.neocities.org/"><strong>Сайт ReIndev</strong><span>Страница проекта и загрузки ↗</span></a>
-        <a href="https://reindev.miraheze.org/wiki/Main_Page"><strong>ReIndev Wiki</strong><span>Блоки, предметы, мобы и механики ↗</span></a>
-        <a href="https://discord.gg/38Vfes6NpR"><strong>Официальный Discord</strong><span>Англоязычное сообщество ReIndev ↗</span></a>
-        <a href="https://github.com/Fox2Code/FoxLoader/releases"><strong>FoxLoader</strong><span>Загрузки официального загрузчика модов ↗</span></a>
-        <a href="https://prismlauncher.org/download/"><strong>Prism Launcher</strong><span>Рекомендуемый лёгкий лаунчер ↗</span></a>
-        <a href="https://github.com/Modders-of-ReIndev"><strong>Моды на GitHub</strong><span>Организация Modders of ReIndev ↗</span></a>
-        <a href="https://github.com/Modders-of-ReIndev/HowManyFoxes"><strong>HowManyFoxes</strong><span>Просмотр рецептов и предметов ↗</span></a>
-        <a href="https://github.com/Modders-of-ReIndev/FoxLoaderWorldEdit"><strong>WorldEdit</strong><span>Инструменты строительства для ReIndev ↗</span></a>
-        <a href="https://github.com/Modders-of-ReIndev/FoxLoaderExampleMod"><strong>Создание модов</strong><span>Официальный пример проекта FoxLoader ↗</span></a>
-        <a href="https://github.com/kivattt/KivaServerUtils2"><strong>KivaServerUtils2</strong><span>Серверные команды и удобства ↗</span></a>
-        <a href="https://discordserver.info/1315838372224438282"><strong>Карточка BTR</strong><span>Описание сообщества в каталоге ↗</span></a>
+        <a class="link-card" href="https://discord.gg/jp46rC3cu2" target="_blank" rel="noopener">
+          <strong>Наш Discord</strong>
+          <span>Русское сообщество, помощь и новости &nearr;</span>
+        </a>
+        <a class="link-card" href="https://reindev.neocities.org/" target="_blank" rel="noopener">
+          <strong>Сайт ReIndev</strong>
+          <span>Официальная страница проекта и загрузки &nearr;</span>
+        </a>
+        <a class="link-card" href="https://reindev.miraheze.org/wiki/Main_Page" target="_blank" rel="noopener">
+          <strong>ReIndev Wiki</strong>
+          <span>База знаний: блоки, предметы, мобы и механики &nearr;</span>
+        </a>
+        <a class="link-card" href="https://discord.gg/38Vfes6NpR" target="_blank" rel="noopener">
+          <strong>Официальный Discord</strong>
+          <span>Англоязычное сообщество разработчиков &nearr;</span>
+        </a>
+        <a class="link-card" href="https://github.com/Fox2Code/FoxLoader/releases" target="_blank" rel="noopener">
+          <strong>FoxLoader</strong>
+          <span>Загрузки официального загрузчика модов &nearr;</span>
+        </a>
+        <a class="link-card" href="https://prismlauncher.org/download/" target="_blank" rel="noopener">
+          <strong>Prism Launcher</strong>
+          <span>Рекомендуемый лёгкий свободный лаунчер &nearr;</span>
+        </a>
+        <a class="link-card" href="https://github.com/Modders-of-ReIndev" target="_blank" rel="noopener">
+          <strong>Моды на GitHub</strong>
+          <span>Репозитории Modders of ReIndev &nearr;</span>
+        </a>
+        <a class="link-card" href="https://discordserver.info/1315838372224438282" target="_blank" rel="noopener">
+          <strong>Карточка BTR</strong>
+          <span>Карточка нашего сервера в каталоге &nearr;</span>
+        </a>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer>
-    <p><strong>BTR.</strong> Неофициальное русскоязычное сообщество ReIndev.</p>
-    <p>Не связано с Mojang или Microsoft. ReIndev принадлежит его авторам.</p>
+    <div>
+      <p><strong>BTR (Back to the Retro).</strong> Неофициальное русскоязычное сообщество ReIndev.</p>
+      <p>Не связано с Mojang Studios или Microsoft. ReIndev принадлежит его авторам.</p>
+    </div>
   </footer>
 
+  <!-- Lightbox Modal for Screenshots -->
+  <div class="modal-overlay" id="lightbox-modal">
+    <div class="modal-content">
+      <button type="button" class="modal-close-btn" id="modal-close" aria-label="Закрыть">&times;</button>
+      <img id="modal-img" src="" alt="Увеличенный скриншот">
+    </div>
+  </div>
+
+  <!-- Personal Cabinet Modal (Личный Кабинет) -->
+  <div class="cabinet-modal-overlay" id="cabinet-modal">
+    <div class="cabinet-card">
+      <div class="cabinet-header">
+        <h3 class="cabinet-title">Личный Кабинет BTR</h3>
+        <button type="button" class="cabinet-close-btn" id="cabinet-close-btn" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <!-- User Profile Box -->
+      <div class="cabinet-profile-box">
+        <img class="cabinet-avatar-large" id="cabinet-user-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Аватар">
+        <div class="cabinet-user-info">
+          <h3 id="cabinet-user-name">Player</h3>
+          <div class="cabinet-roles-list" id="cabinet-roles">
+            <span class="role-badge">Игрок BTR</span>
+            <span class="role-badge">ReIndev 2.9_03</span>
+            <span class="role-badge">Участник Discord</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Screenshot Section -->
+      <div class="upload-section">
+        <h4>Загрузить скриншот в ротацию</h4>
+        <div class="upload-dropzone" id="upload-dropzone">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--mc-accent); margin: 0 auto 8px;">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <p style="margin: 0; font-size: 14px; color: #cbd5e1;">Нажмите для выбора файла или перетащите фото сюда</p>
+          <span style="font-size: 12px; color: #64748b;">PNG, JPG, WEBP до 10MB</span>
+          <input type="file" id="screenshot-file-input" accept="image/*" style="display: none;">
+          <img id="upload-preview" class="upload-preview-img" alt="Предпросмотр">
+        </div>
+
+        <input type="text" id="screenshot-title-input" class="cabinet-input" placeholder="Название скриншота (например: Постройка замка)">
+        <input type="text" id="screenshot-author-input" class="cabinet-input" placeholder="Ваш ник в игре / Discord">
+        
+        <button type="button" class="cabinet-submit-btn" id="cabinet-upload-btn">Опубликовать в ротацию</button>
+      </div>
+
+      <button type="button" class="cabinet-logout-btn" id="cabinet-logout-btn">Выйти из аккаунта</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification for Copy / Actions -->
+  <div class="toast-msg" id="toast-msg">
+    Адрес сервера скопирован в буфер обмена!
+  </div>
+
+  <!-- Interactive JavaScript -->
   <script>
-    const copyButton = document.querySelector('[data-copy]');
-    copyButton.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(copyButton.dataset.copy);
-        copyButton.textContent = 'Адрес скопирован';
-      } catch {
-        document.getElementById('server-address').focus();
+    (function() {
+      // 1. Page Preloader Dismissal (Smooth 4-Square Cubes Loader)
+      const preloader = document.getElementById('page-preloader');
+      if (preloader) {
+        window.addEventListener('load', () => {
+          setTimeout(() => {
+            preloader.classList.add('hidden');
+          }, 650);
+        });
+        // Fallback safety dismissal
+        setTimeout(() => {
+          preloader.classList.add('hidden');
+        }, 2200);
       }
-      setTimeout(() => copyButton.textContent = 'Скопировать адрес', 1800);
-    });
+
+      // 2. Splash Text Rotator (Classic Minecraft fun quotes)
+      const splashPhrases = [
+        "Also try FoxLoader!",
+        "Beta 1.7.3 inside!",
+        "100% nostalgia!",
+        "Herobrine removed!",
+        "Back to the Retro!",
+        "4 Seasons of Fun!",
+        "Powered by Prism Launcher!",
+        "Indev lives forever!",
+        "Cave noises intensify!",
+        "Made with love for old Minecraft!"
+      ];
+      
+      const splashElem = document.getElementById('splash-text');
+      if (splashElem) {
+        let currentIdx = 0;
+        splashElem.addEventListener('click', () => {
+          currentIdx = (currentIdx + 1) % splashPhrases.length;
+          splashElem.textContent = splashPhrases[currentIdx];
+          splashElem.style.animation = 'none';
+          void splashElem.offsetWidth; // trigger reflow
+          splashElem.style.animation = 'splashBounce 0.4s ease-in-out infinite alternate';
+        });
+      }
+
+      // 3. Theme Switcher with Sleek Circular Ripple Transition
+      const htmlElem = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const pillRetro = document.getElementById('pill-retro');
+      const pillModern = document.getElementById('pill-modern');
+      const flashOverlay = document.getElementById('transition-flash');
+
+      let currentTheme = localStorage.getItem('btr-theme') || 'retro';
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        htmlElem.setAttribute('data-theme', theme);
+        localStorage.setItem('btr-theme', theme);
+
+        if (theme === 'retro') {
+          pillRetro.classList.add('active');
+          pillModern.classList.remove('active');
+        } else {
+          pillModern.classList.add('active');
+          pillRetro.classList.remove('active');
+        }
+      }
+
+      // Initial apply
+      applyTheme(currentTheme);
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', (e) => {
+          const nextTheme = currentTheme === 'retro' ? 'modern' : 'retro';
+          const rect = themeToggleBtn.getBoundingClientRect();
+          const x = e.clientX || (rect.left + rect.width / 2);
+          const y = e.clientY || (rect.top + rect.height / 2);
+
+          // If View Transition API is supported, use it seamlessly
+          if (document.startViewTransition) {
+            const maxRadius = Math.hypot(
+              Math.max(x, window.innerWidth - x),
+              Math.max(y, window.innerHeight - y)
+            );
+
+            const transition = document.startViewTransition(() => {
+              applyTheme(nextTheme);
+            });
+
+            transition.ready.then(() => {
+              document.documentElement.animate(
+                {
+                  clipPath: [
+                    `circle(0px at ${x}px ${y}px)`,
+                    `circle(${maxRadius}px at ${x}px ${y}px)`
+                  ]
+                },
+                {
+                  duration: 350,
+                  easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                  pseudoElement: '::view-transition-new(root)'
+                }
+              );
+            });
+          } else {
+            // Fallback soft ripple flash
+            if (flashOverlay) {
+              flashOverlay.style.setProperty('--ripple-x', `${x}px`);
+              flashOverlay.style.setProperty('--ripple-y', `${y}px`);
+              flashOverlay.classList.add('active');
+              setTimeout(() => {
+                applyTheme(nextTheme);
+                setTimeout(() => flashOverlay.classList.remove('active'), 200);
+              }, 100);
+            } else {
+              applyTheme(nextTheme);
+            }
+          }
+        });
+      }
+
+      // 4. Interactive 3D Perspective Tilt on Hero Artwork Frame
+      const tiltWrapper = document.getElementById('hero-tilt-container');
+      const tiltCard = document.getElementById('hero-art-card');
+
+      if (tiltWrapper && tiltCard) {
+        tiltWrapper.addEventListener('mousemove', (e) => {
+          if (htmlElem.getAttribute('data-theme') !== 'modern') return;
+          const rect = tiltWrapper.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          const rotateX = ((y - centerY) / centerY) * -6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+
+          tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.01, 1.01, 1.01)`;
+        });
+
+        tiltWrapper.addEventListener('mouseleave', () => {
+          tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      }
+
+      // 5. Hero Screenshots Auto-Rotator & Scroll Support
+      const defaultScreenshots = [
+        { src: 'assets/community-landscape.webp', title: 'Пиксель-арт Sans & Red', meta: 'ReIndev • 2025' },
+        { src: 'assets/season1.jpg', title: 'Уютный дом на озере', meta: 'Сезон 1 • 2024' },
+        { src: 'assets/season2.jpg', title: 'Островная гавань и RP-поселение', meta: 'Сезон 2 • 2024' },
+        { src: 'assets/season3.jpg', title: 'Ночной лагерь в хвойном лесу', meta: 'Сезон 3 • 2025' }
+      ];
+
+      let storedScreenshots = [];
+      try {
+        storedScreenshots = JSON.parse(localStorage.getItem('btr-user-screenshots') || '[]');
+      } catch(e){}
+
+      let communityScreenshots = [...storedScreenshots, ...defaultScreenshots];
+      let currentSlideIdx = 0;
+      let slideInterval = null;
+
+      const heroImg = document.getElementById('hero-art-img');
+      const heroShotTitle = document.getElementById('hero-shot-title');
+      const heroShotMeta = document.getElementById('hero-shot-meta');
+
+      function showSlide(idx) {
+        if (!heroImg || !communityScreenshots.length) return;
+        currentSlideIdx = (idx + communityScreenshots.length) % communityScreenshots.length;
+        const item = communityScreenshots[currentSlideIdx];
+        
+        heroImg.style.opacity = '0.3';
+        setTimeout(() => {
+          heroImg.src = item.src;
+          if (heroShotTitle) heroShotTitle.textContent = item.title || 'Скриншот сообщества';
+          if (heroShotMeta) heroShotMeta.textContent = item.meta || 'ReIndev • 2025';
+          heroImg.style.opacity = '1';
+        }, 180);
+      }
+
+      function startAutoSlide() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+          showSlide(currentSlideIdx + 1);
+        }, 6000);
+      }
+
+      startAutoSlide();
+
+      if (tiltWrapper) {
+        tiltWrapper.addEventListener('mouseenter', () => clearInterval(slideInterval));
+        tiltWrapper.addEventListener('mouseleave', startAutoSlide);
+
+        // Smooth Wheel scroll to change screenshot
+        let wheelDebounce = false;
+        tiltWrapper.addEventListener('wheel', (e) => {
+          if (wheelDebounce) return;
+          wheelDebounce = true;
+          if (e.deltaY > 0 || e.deltaX > 0) {
+            showSlide(currentSlideIdx + 1);
+          } else {
+            showSlide(currentSlideIdx - 1);
+          }
+          setTimeout(() => { wheelDebounce = false; }, 400);
+        }, { passive: true });
+      }
+
+      // 6. Season 4 Authentic Enderman Particles Generator
+      const enderContainer = document.getElementById('ender-particles');
+      if (enderContainer) {
+        for (let i = 0; i < 14; i++) {
+          const p = document.createElement('div');
+          p.className = 'ender-particle';
+          p.style.setProperty('--left', `${Math.random() * 90 + 5}%`);
+          p.style.setProperty('--bottom', `${Math.random() * 30 + 5}%`);
+          p.style.setProperty('--duration', `${2.5 + Math.random() * 2.5}s`);
+          p.style.setProperty('--delay', `${Math.random() * 3}s`);
+          p.style.setProperty('--drift', `${(Math.random() - 0.5) * 35}px`);
+          p.style.setProperty('--drift-end', `${(Math.random() - 0.5) * 50}px`);
+          enderContainer.appendChild(p);
+        }
+      }
+
+      // 7. Dynamic Cursor Spotlight on Content Panels
+      const panels = document.querySelectorAll('.content-panel');
+      panels.forEach(panel => {
+        panel.addEventListener('mousemove', (e) => {
+          const rect = panel.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          panel.style.setProperty('--mouse-x', `${x}px`);
+          panel.style.setProperty('--mouse-y', `${y}px`);
+        });
+      });
+
+      // 8. Touch/Click toggle for 3D flip cards on mobile devices
+      const flipCards = document.querySelectorAll('.season-flip-card');
+      flipCards.forEach(card => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('flipped');
+        });
+      });
+
+      // 9. Discord Auth & Cabinet Modal
+      const authContainer = document.getElementById('discord-auth-container');
+      const cabinetModal = document.getElementById('cabinet-modal');
+      const cabinetCloseBtn = document.getElementById('cabinet-close-btn');
+      const galleryCtaOpenCabinet = document.getElementById('gallery-open-cabinet-cta');
+      const uploadDropzone = document.getElementById('upload-dropzone');
+      const fileInput = document.getElementById('screenshot-file-input');
+      const uploadPreview = document.getElementById('upload-preview');
+      const uploadBtn = document.getElementById('cabinet-upload-btn');
+      const titleInput = document.getElementById('screenshot-title-input');
+      const authorInput = document.getElementById('screenshot-author-input');
+      const logoutBtn = document.getElementById('cabinet-logout-btn');
+
+      let currentUser = JSON.parse(localStorage.getItem('btr-discord-user') || 'null');
+      let uploadedImageData = null;
+
+      function renderAuthHeader() {
+        if (!authContainer) return;
+        if (currentUser) {
+          authContainer.innerHTML = `
+            <button type="button" class="user-header-pill" id="user-profile-btn" aria-label="Открыть Личный Кабинет" title="Личный Кабинет">
+              <img class="user-header-avatar" src="${currentUser.avatar || 'https://cdn.discordapp.com/embed/avatars/0.png'}" alt="Аватар">
+              <span class="user-header-name">${currentUser.username}</span>
+            </button>
+          `;
+          const profileBtn = document.getElementById('user-profile-btn');
+          if (profileBtn) profileBtn.addEventListener('click', openCabinet);
+        } else {
+          authContainer.innerHTML = `
+            <button type="button" class="discord-header-btn" id="discord-login-btn" aria-label="Войти через Discord" title="Войти через Discord">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+              <span>Войти</span>
+            </button>
+          `;
+          const loginBtn = document.getElementById('discord-login-btn');
+          if (loginBtn) {
+            loginBtn.addEventListener('click', () => {
+              // Instant local demo authorization
+              currentUser = {
+                username: 'Notch_BTR',
+                discriminator: '2011',
+                avatar: 'https://cdn.discordapp.com/embed/avatars/2.png',
+                roles: ['Ветеран BTR', 'ReIndev 2.9_03', 'Модмейкер']
+              };
+              localStorage.setItem('btr-discord-user', JSON.stringify(currentUser));
+              renderAuthHeader();
+              showToast('Авторизация через Discord успешна!');
+              openCabinet();
+            });
+          }
+        }
+      }
+
+      function openCabinet() {
+        if (!cabinetModal) return;
+        if (!currentUser) {
+          currentUser = {
+            username: 'Игрок_BTR',
+            discriminator: '2025',
+            avatar: 'https://cdn.discordapp.com/embed/avatars/4.png',
+            roles: ['Участник BTR', 'ReIndev 2.9_03']
+          };
+          localStorage.setItem('btr-discord-user', JSON.stringify(currentUser));
+          renderAuthHeader();
+        }
+
+        const nameElem = document.getElementById('cabinet-user-name');
+        const avatarElem = document.getElementById('cabinet-user-avatar');
+        if (nameElem) nameElem.textContent = currentUser.username;
+        if (avatarElem && currentUser.avatar) avatarElem.src = currentUser.avatar;
+
+        cabinetModal.classList.add('open');
+      }
+
+      renderAuthHeader();
+
+      if (cabinetCloseBtn) cabinetCloseBtn.addEventListener('click', () => cabinetModal.classList.remove('open'));
+      if (galleryCtaOpenCabinet) galleryCtaOpenCabinet.addEventListener('click', openCabinet);
+      if (cabinetModal) {
+        cabinetModal.addEventListener('click', (e) => {
+          if (e.target === cabinetModal) cabinetModal.classList.remove('open');
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          currentUser = null;
+          localStorage.removeItem('btr-discord-user');
+          renderAuthHeader();
+          cabinetModal.classList.remove('open');
+          showToast('Вы вышли из профиля');
+        });
+      }
+
+      // Upload Drag and Drop Handling
+      if (uploadDropzone && fileInput) {
+        uploadDropzone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (file) handleFile(file);
+        });
+
+        uploadDropzone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          uploadDropzone.style.borderColor = '#b9dc68';
+        });
+
+        uploadDropzone.addEventListener('dragleave', () => {
+          uploadDropzone.style.borderColor = '';
+        });
+
+        uploadDropzone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          uploadDropzone.style.borderColor = '';
+          const file = e.dataTransfer.files[0];
+          if (file) handleFile(file);
+        });
+      }
+
+      function handleFile(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          uploadedImageData = e.target.result;
+          if (uploadPreview) {
+            uploadPreview.src = uploadedImageData;
+            uploadPreview.style.display = 'block';
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      if (uploadBtn) {
+        uploadBtn.addEventListener('click', () => {
+          if (!uploadedImageData) {
+            alert('Пожалуйста, выберите изображение для загрузки.');
+            return;
+          }
+          const title = (titleInput && titleInput.value.trim()) || 'Кадр от ' + (currentUser ? currentUser.username : 'игрока');
+          const author = (authorInput && authorInput.value.trim()) || (currentUser ? currentUser.username : 'Игрок');
+
+          const newShot = {
+            src: uploadedImageData,
+            title: title,
+            meta: `Скриншот • ${author}`
+          };
+
+          communityScreenshots.unshift(newShot);
+          try {
+            const userShots = JSON.parse(localStorage.getItem('btr-user-screenshots') || '[]');
+            userShots.unshift(newShot);
+            localStorage.setItem('btr-user-screenshots', JSON.stringify(userShots));
+          } catch(e){}
+
+          showSlide(0);
+          cabinetModal.classList.remove('open');
+          showToast('Скриншот успешно опубликован в ротацию!');
+          
+          if (uploadPreview) uploadPreview.style.display = 'none';
+          uploadedImageData = null;
+          if (titleInput) titleInput.value = '';
+          if (authorInput) authorInput.value = '';
+        });
+      }
+
+      // 10. Server IP Copy with Toast
+      const copyBtn = document.getElementById('copy-server-ip');
+      const toast = document.getElementById('toast-msg');
+      if (copyBtn && toast) {
+        copyBtn.addEventListener('click', async () => {
+          const ipToCopy = copyBtn.dataset.copy || '109.194.3.119:25565';
+          try {
+            await navigator.clipboard.writeText(ipToCopy);
+            showToast('Адрес сервера скопирован в буфер обмена!');
+          } catch (e) {
+            showToast('IP: ' + ipToCopy);
+          }
+        });
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2400);
+      }
+
+      // 11. Lightbox for Screenshots
+      const galleryCards = document.querySelectorAll('.gallery-card');
+      const modal = document.getElementById('lightbox-modal');
+      const modalImg = document.getElementById('modal-img');
+      const modalClose = document.getElementById('modal-close');
+
+      if (modal && modalImg) {
+        galleryCards.forEach(card => {
+          card.addEventListener('click', () => {
+            const imgSrc = card.dataset.img || card.querySelector('img')?.src;
+            if (imgSrc) {
+              modalImg.src = imgSrc;
+              modal.classList.add('open');
+            }
+          });
+        });
+
+        if (modalClose) {
+          modalClose.addEventListener('click', () => modal.classList.remove('open'));
+        }
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('open');
+        });
+      }
+    })();
   </script>
 </body>
 </html>
